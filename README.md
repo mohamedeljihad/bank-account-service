@@ -178,13 +178,33 @@ Console H2 : `http://localhost:8081/h2-console` (URL JDBC `jdbc:h2:mem:account-d
 
 ## Captures
 
-À ajouter dans `captures/` après exécution :
+Captures prises en exécutant réellement le micro-service (`mvn package`, puis `java -jar`). Le test `@DataJpaTest` passe (`Tests run: 1, Failures: 0`).
 
-- [ ] Console au démarrage (test DAO)
-- [ ] Postman : GET, POST, PUT et DELETE sur `/api/bankAccounts`
-- [ ] Swagger UI
-- [ ] Spring Data REST : `/bankAccounts?projection=p1` et `/bankAccounts/search/byType`
-- [ ] GraphiQL : une requête et une mutation
+**Test de la couche DAO** : au démarrage, le `CommandLineRunner` crée les clients et leurs comptes, puis les affiche.
+![Console](captures/01-console-dao.png)
+
+**GET `/api/bankAccounts`** : le web service REST renvoie des DTO.
+![GET](captures/02-get-accounts.png)
+
+**POST, PUT et DELETE** sur `/api/bankAccounts`, puis GET du compte supprimé (404 avec le message métier).
+![CRUD](captures/03-post-put-delete.png)
+
+**Swagger UI** (springdoc 2.8.13).
+![Swagger](captures/04-swagger.png)
+
+**Spring Data REST** : projection `p1` (seulement `id`, `type` et `balance`).
+![Projection](captures/05-projection-p1.png)
+
+**Spring Data REST** : recherche `/bankAccounts/search/byType?t=SAVING_ACCOUNT`.
+![byType](captures/06-search-bytype.png)
+
+**GraphQL : requête** : les clients et leurs comptes en un seul appel.
+![Query](captures/07-graphql-query.png)
+
+**GraphQL : mutation** `addAccount`.
+![Mutation](captures/08-graphql-mutation.png)
+
+Les mêmes requêtes GraphQL se tapent dans l'interface GraphiQL (`/graphiql`).
 
 ## Conclusion
 
